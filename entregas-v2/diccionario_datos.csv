@@ -1,0 +1,110 @@
+Entidad,Campo,Dominio lógico,Obligatorio,PK,AK,Referencias de la entidad,Descripción entidad
+PRODUCTOR,id_productor,Entero positivo,Sí,Sí,No,,Persona o empresa proveedora de leche
+PRODUCTOR,tipo_documento,Texto ≤ 10 caracteres,Sí,No,Sí,,Persona o empresa proveedora de leche
+PRODUCTOR,numero_documento,Texto ≤ 30 caracteres,Sí,No,Sí,,Persona o empresa proveedora de leche
+PRODUCTOR,nombre,Texto ≤ 120 caracteres,Sí,No,No,,Persona o empresa proveedora de leche
+PRODUCTOR,telefono,Texto ≤ 30 caracteres,No,No,No,,Persona o empresa proveedora de leche
+FINCA,id_finca,Entero positivo,Sí,Sí,No,id_productor → PRODUCTOR(id_productor),Unidad productiva de origen
+FINCA,codigo_finca,Texto ≤ 30 caracteres,Sí,No,Sí,id_productor → PRODUCTOR(id_productor),Unidad productiva de origen
+FINCA,id_productor,Entero positivo,Sí,No,No,id_productor → PRODUCTOR(id_productor),Unidad productiva de origen
+FINCA,nombre,Texto ≤ 120 caracteres,Sí,No,No,id_productor → PRODUCTOR(id_productor),Unidad productiva de origen
+FINCA,municipio,Texto ≤ 80 caracteres,Sí,No,No,id_productor → PRODUCTOR(id_productor),Unidad productiva de origen
+FINCA,ubicacion,Texto ≤ 200 caracteres,No,No,No,id_productor → PRODUCTOR(id_productor),Unidad productiva de origen
+CENTRO_ACOPIO,id_centro,Entero positivo,Sí,Sí,No,,Instalación receptora
+CENTRO_ACOPIO,codigo_centro,Texto ≤ 30 caracteres,Sí,No,Sí,,Instalación receptora
+CENTRO_ACOPIO,nombre,Texto ≤ 120 caracteres,Sí,No,No,,Instalación receptora
+CENTRO_ACOPIO,municipio,Texto ≤ 80 caracteres,Sí,No,No,,Instalación receptora
+TANQUE,id_tanque,Entero positivo,Sí,Sí,No,id_centro → CENTRO_ACOPIO(id_centro),Equipo de almacenamiento en un centro
+TANQUE,codigo_tanque,Texto ≤ 30 caracteres,Sí,No,Sí,id_centro → CENTRO_ACOPIO(id_centro),Equipo de almacenamiento en un centro
+TANQUE,id_centro,Entero positivo,Sí,No,No,id_centro → CENTRO_ACOPIO(id_centro),Equipo de almacenamiento en un centro
+TANQUE,capacidad_l,"Decimal(12,3) > 0",Sí,No,No,id_centro → CENTRO_ACOPIO(id_centro),Equipo de almacenamiento en un centro
+RUTA,id_ruta,Entero positivo,Sí,Sí,No,,"Ruta logística identificable, de recolección o distribución"
+RUTA,codigo_ruta,Texto ≤ 30 caracteres,Sí,No,Sí,,"Ruta logística identificable, de recolección o distribución"
+RUTA,nombre,Texto ≤ 120 caracteres,Sí,No,No,,"Ruta logística identificable, de recolección o distribución"
+RUTA,tipo,recolección | distribución,Sí,No,No,,"Ruta logística identificable, de recolección o distribución"
+LOTE_ACOPIO,id_lote_acopio,Entero positivo,Sí,Sí,No,id_tanque → TANQUE(id_tanque),Mezcla trazable en un tanque durante un intervalo
+LOTE_ACOPIO,codigo_lote,Texto ≤ 30 caracteres,Sí,No,Sí,id_tanque → TANQUE(id_tanque),Mezcla trazable en un tanque durante un intervalo
+LOTE_ACOPIO,id_tanque,Entero positivo,Sí,No,No,id_tanque → TANQUE(id_tanque),Mezcla trazable en un tanque durante un intervalo
+LOTE_ACOPIO,fecha_apertura,Fecha/hora con zona horaria,Sí,No,No,id_tanque → TANQUE(id_tanque),Mezcla trazable en un tanque durante un intervalo
+LOTE_ACOPIO,fecha_cierre,Fecha/hora con zona horaria,No,No,No,id_tanque → TANQUE(id_tanque),Mezcla trazable en un tanque durante un intervalo
+LOTE_ACOPIO,estado,abierto | liberado | cerrado,Sí,No,No,id_tanque → TANQUE(id_tanque),Mezcla trazable en un tanque durante un intervalo
+RECEPCION,id_recepcion,Entero positivo,Sí,Sí,No,id_finca → FINCA(id_finca); id_ruta → RUTA(id_ruta),Ingreso de leche de una finca
+RECEPCION,folio,Texto ≤ 30 caracteres,Sí,No,Sí,id_finca → FINCA(id_finca); id_ruta → RUTA(id_ruta),Ingreso de leche de una finca
+RECEPCION,id_finca,Entero positivo,Sí,No,No,id_finca → FINCA(id_finca); id_ruta → RUTA(id_ruta),Ingreso de leche de una finca
+RECEPCION,id_ruta,Entero positivo,No,No,No,id_finca → FINCA(id_finca); id_ruta → RUTA(id_ruta),Ingreso de leche de una finca
+RECEPCION,fecha_recepcion,Fecha/hora con zona horaria,Sí,No,No,id_finca → FINCA(id_finca); id_ruta → RUTA(id_ruta),Ingreso de leche de una finca
+RECEPCION,volumen_l,"Decimal(12,3) > 0",Sí,No,No,id_finca → FINCA(id_finca); id_ruta → RUTA(id_ruta),Ingreso de leche de una finca
+RECEPCION,temperatura_c,"Decimal(5,2) en °C; rango por validar",Sí,No,No,id_finca → FINCA(id_finca); id_ruta → RUTA(id_ruta),Ingreso de leche de una finca
+RECEPCION_SIN_LOTE,id_recepcion,Entero positivo,Sí,Sí,No,id_recepcion → RECEPCION(id_recepcion); id_centro → CENTRO_ACOPIO(id_centro),"Recepción pendiente o rechazada, con su centro receptor"
+RECEPCION_SIN_LOTE,id_centro,Entero positivo,Sí,No,No,id_recepcion → RECEPCION(id_recepcion); id_centro → CENTRO_ACOPIO(id_centro),"Recepción pendiente o rechazada, con su centro receptor"
+RECEPCION_SIN_LOTE,estado,pendiente | rechazada,Sí,No,No,id_recepcion → RECEPCION(id_recepcion); id_centro → CENTRO_ACOPIO(id_centro),"Recepción pendiente o rechazada, con su centro receptor"
+ASIGNACION_ACOPIO,id_recepcion,Entero positivo,Sí,Sí,No,id_recepcion → RECEPCION(id_recepcion); id_lote_acopio → LOTE_ACOPIO(id_lote_acopio),Recepción aceptada y asignada a un lote
+ASIGNACION_ACOPIO,id_lote_acopio,Entero positivo,Sí,No,No,id_recepcion → RECEPCION(id_recepcion); id_lote_acopio → LOTE_ACOPIO(id_lote_acopio),Recepción aceptada y asignada a un lote
+PRUEBA_CALIDAD,id_prueba,Entero positivo,Sí,Sí,No,id_recepcion → RECEPCION(id_recepcion),Resultado individual de laboratorio por recepción
+PRUEBA_CALIDAD,id_recepcion,Entero positivo,Sí,No,No,id_recepcion → RECEPCION(id_recepcion),Resultado individual de laboratorio por recepción
+PRUEBA_CALIDAD,codigo_muestra,Texto ≤ 30 caracteres,Sí,No,No,id_recepcion → RECEPCION(id_recepcion),Resultado individual de laboratorio por recepción
+PRUEBA_CALIDAD,tipo_prueba,Texto ≤ 50 caracteres,Sí,No,No,id_recepcion → RECEPCION(id_recepcion),Resultado individual de laboratorio por recepción
+PRUEBA_CALIDAD,fecha_prueba,Fecha/hora con zona horaria,Sí,No,No,id_recepcion → RECEPCION(id_recepcion),Resultado individual de laboratorio por recepción
+PRUEBA_CALIDAD,resultado,Texto ≤ 80 caracteres,Sí,No,No,id_recepcion → RECEPCION(id_recepcion),Resultado individual de laboratorio por recepción
+PRUEBA_CALIDAD,unidad,Texto ≤ 20 caracteres,No,No,No,id_recepcion → RECEPCION(id_recepcion),Resultado individual de laboratorio por recepción
+PRODUCTO,id_producto,Entero positivo,Sí,Sí,No,,Producto terminado por SKU y presentación
+PRODUCTO,sku,Texto ≤ 30 caracteres,Sí,No,Sí,,Producto terminado por SKU y presentación
+PRODUCTO,nombre,Texto ≤ 120 caracteres,Sí,No,No,,Producto terminado por SKU y presentación
+PRODUCTO,presentacion,Texto ≤ 60 caracteres,Sí,No,No,,Producto terminado por SKU y presentación
+LOTE_PRODUCCION,id_lote_produccion,Entero positivo,Sí,Sí,No,id_producto → PRODUCTO(id_producto),Fabricación de un producto terminado
+LOTE_PRODUCCION,codigo_lote,Texto ≤ 30 caracteres,Sí,No,Sí,id_producto → PRODUCTO(id_producto),Fabricación de un producto terminado
+LOTE_PRODUCCION,id_producto,Entero positivo,Sí,No,No,id_producto → PRODUCTO(id_producto),Fabricación de un producto terminado
+LOTE_PRODUCCION,fecha_produccion,Fecha/hora con zona horaria,Sí,No,No,id_producto → PRODUCTO(id_producto),Fabricación de un producto terminado
+LOTE_PRODUCCION,vence_el,Fecha calendario,Sí,No,No,id_producto → PRODUCTO(id_producto),Fabricación de un producto terminado
+LOTE_PRODUCCION,unidades_producidas,Entero > 0,Sí,No,No,id_producto → PRODUCTO(id_producto),Fabricación de un producto terminado
+CONSUMO_LECHE,id_lote_produccion,Entero positivo,Sí,Sí,No,id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion); id_lote_acopio → LOTE_ACOPIO(id_lote_acopio),Litros de un lote de acopio dedicados al lote producido
+CONSUMO_LECHE,id_lote_acopio,Entero positivo,Sí,Sí,No,id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion); id_lote_acopio → LOTE_ACOPIO(id_lote_acopio),Litros de un lote de acopio dedicados al lote producido
+CONSUMO_LECHE,volumen_l,"Decimal(12,3) > 0",Sí,No,No,id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion); id_lote_acopio → LOTE_ACOPIO(id_lote_acopio),Litros de un lote de acopio dedicados al lote producido
+INSUMO,id_insumo,Entero positivo,Sí,Sí,No,,Catálogo de ingredientes y materiales auxiliares
+INSUMO,codigo_insumo,Texto ≤ 30 caracteres,Sí,No,Sí,,Catálogo de ingredientes y materiales auxiliares
+INSUMO,nombre,Texto ≤ 120 caracteres,Sí,No,No,,Catálogo de ingredientes y materiales auxiliares
+INSUMO,unidad_medida,Texto ≤ 20 caracteres,Sí,No,No,,Catálogo de ingredientes y materiales auxiliares
+LOTE_INSUMO,id_lote_insumo,Entero positivo,Sí,Sí,No,id_insumo → INSUMO(id_insumo),Partida de insumo recibida
+LOTE_INSUMO,codigo_lote,Texto ≤ 30 caracteres,Sí,No,Sí,id_insumo → INSUMO(id_insumo),Partida de insumo recibida
+LOTE_INSUMO,id_insumo,Entero positivo,Sí,No,No,id_insumo → INSUMO(id_insumo),Partida de insumo recibida
+LOTE_INSUMO,fecha_ingreso,Fecha/hora con zona horaria,Sí,No,No,id_insumo → INSUMO(id_insumo),Partida de insumo recibida
+LOTE_INSUMO,vence_el,Fecha calendario,No,No,No,id_insumo → INSUMO(id_insumo),Partida de insumo recibida
+LOTE_INSUMO,cantidad_ingresada,"Decimal(12,3) > 0",Sí,No,No,id_insumo → INSUMO(id_insumo),Partida de insumo recibida
+CONSUMO_INSUMO,id_lote_produccion,Entero positivo,Sí,Sí,No,id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion); id_lote_insumo → LOTE_INSUMO(id_lote_insumo),Cantidad acumulada de insumo usada por par de lotes
+CONSUMO_INSUMO,id_lote_insumo,Entero positivo,Sí,Sí,No,id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion); id_lote_insumo → LOTE_INSUMO(id_lote_insumo),Cantidad acumulada de insumo usada por par de lotes
+CONSUMO_INSUMO,cantidad,"Decimal(12,3) > 0",Sí,No,No,id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion); id_lote_insumo → LOTE_INSUMO(id_lote_insumo),Cantidad acumulada de insumo usada por par de lotes
+BODEGA,id_bodega,Entero positivo,Sí,Sí,No,,Ubicación de almacenamiento
+BODEGA,codigo_bodega,Texto ≤ 30 caracteres,Sí,No,Sí,,Ubicación de almacenamiento
+BODEGA,nombre,Texto ≤ 120 caracteres,Sí,No,No,,Ubicación de almacenamiento
+INVENTARIO,id_bodega,Entero positivo,Sí,Sí,No,id_bodega → BODEGA(id_bodega); id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion),Saldo de producto terminado por bodega y lote
+INVENTARIO,id_lote_produccion,Entero positivo,Sí,Sí,No,id_bodega → BODEGA(id_bodega); id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion),Saldo de producto terminado por bodega y lote
+INVENTARIO,unidades_disponibles,Entero ≥ 0,Sí,No,No,id_bodega → BODEGA(id_bodega); id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion),Saldo de producto terminado por bodega y lote
+INVENTARIO_INSUMO,id_bodega,Entero positivo,Sí,Sí,No,id_bodega → BODEGA(id_bodega); id_lote_insumo → LOTE_INSUMO(id_lote_insumo),Saldo de insumo por bodega y lote
+INVENTARIO_INSUMO,id_lote_insumo,Entero positivo,Sí,Sí,No,id_bodega → BODEGA(id_bodega); id_lote_insumo → LOTE_INSUMO(id_lote_insumo),Saldo de insumo por bodega y lote
+INVENTARIO_INSUMO,cantidad_disponible,"Decimal(12,3) ≥ 0",Sí,No,No,id_bodega → BODEGA(id_bodega); id_lote_insumo → LOTE_INSUMO(id_lote_insumo),Saldo de insumo por bodega y lote
+CLIENTE,id_cliente,Entero positivo,Sí,Sí,No,,Comprador de productos terminados
+CLIENTE,tipo_documento,Texto ≤ 10 caracteres,Sí,No,Sí,,Comprador de productos terminados
+CLIENTE,numero_documento,Texto ≤ 30 caracteres,Sí,No,Sí,,Comprador de productos terminados
+CLIENTE,nombre,Texto ≤ 120 caracteres,Sí,No,No,,Comprador de productos terminados
+CLIENTE,tipo_cliente,Texto ≤ 40 caracteres,Sí,No,No,,Comprador de productos terminados
+PEDIDO,id_pedido,Entero positivo,Sí,Sí,No,id_cliente → CLIENTE(id_cliente),Solicitud comercial de un cliente
+PEDIDO,numero_pedido,Texto ≤ 30 caracteres,Sí,No,Sí,id_cliente → CLIENTE(id_cliente),Solicitud comercial de un cliente
+PEDIDO,id_cliente,Entero positivo,Sí,No,No,id_cliente → CLIENTE(id_cliente),Solicitud comercial de un cliente
+PEDIDO,fecha_pedido,Fecha/hora con zona horaria,Sí,No,No,id_cliente → CLIENTE(id_cliente),Solicitud comercial de un cliente
+PEDIDO,estado,borrador | confirmado | cerrado | cancelado,Sí,No,No,id_cliente → CLIENTE(id_cliente),Solicitud comercial de un cliente
+DETALLE_PEDIDO,id_pedido,Entero positivo,Sí,Sí,No,id_pedido → PEDIDO(id_pedido); id_producto → PRODUCTO(id_producto),"Renglón de producto, cantidad y precio pactado"
+DETALLE_PEDIDO,renglon,Entero > 0,Sí,Sí,No,id_pedido → PEDIDO(id_pedido); id_producto → PRODUCTO(id_producto),"Renglón de producto, cantidad y precio pactado"
+DETALLE_PEDIDO,id_producto,Entero positivo,Sí,No,No,id_pedido → PEDIDO(id_pedido); id_producto → PRODUCTO(id_producto),"Renglón de producto, cantidad y precio pactado"
+DETALLE_PEDIDO,unidades_pedidas,Entero > 0,Sí,No,No,id_pedido → PEDIDO(id_pedido); id_producto → PRODUCTO(id_producto),"Renglón de producto, cantidad y precio pactado"
+DETALLE_PEDIDO,precio_unitario_cop,"Decimal(14,2) ≥ 0, COP",Sí,No,No,id_pedido → PEDIDO(id_pedido); id_producto → PRODUCTO(id_producto),"Renglón de producto, cantidad y precio pactado"
+ENTREGA,id_pedido,Entero positivo,Sí,Sí,No,id_pedido → PEDIDO(id_pedido); id_ruta → RUTA(id_ruta),Entrega total o parcial de un pedido
+ENTREGA,numero_entrega,Entero > 0,Sí,Sí,No,id_pedido → PEDIDO(id_pedido); id_ruta → RUTA(id_ruta),Entrega total o parcial de un pedido
+ENTREGA,id_ruta,Entero positivo,No,No,No,id_pedido → PEDIDO(id_pedido); id_ruta → RUTA(id_ruta),Entrega total o parcial de un pedido
+ENTREGA,fecha_entrega,Fecha/hora con zona horaria,No,No,No,id_pedido → PEDIDO(id_pedido); id_ruta → RUTA(id_ruta),Entrega total o parcial de un pedido
+ENTREGA,estado,planeada | despachada | entregada | cancelada,Sí,No,No,id_pedido → PEDIDO(id_pedido); id_ruta → RUTA(id_ruta),Entrega total o parcial de un pedido
+DESPACHO_LOTE,id_pedido,Entero positivo,Sí,Sí,No,"(id_pedido, numero_entrega) → ENTREGA(id_pedido, numero_entrega); (id_pedido, renglon) → DETALLE_PEDIDO(id_pedido, renglon); (id_bodega, id_lote_produccion) → INVENTARIO(id_bodega, id_lote_produccion)","Unidades asignadas a entrega, renglón, bodega y lote"
+DESPACHO_LOTE,numero_entrega,Entero > 0,Sí,Sí,No,"(id_pedido, numero_entrega) → ENTREGA(id_pedido, numero_entrega); (id_pedido, renglon) → DETALLE_PEDIDO(id_pedido, renglon); (id_bodega, id_lote_produccion) → INVENTARIO(id_bodega, id_lote_produccion)","Unidades asignadas a entrega, renglón, bodega y lote"
+DESPACHO_LOTE,renglon,Entero > 0,Sí,Sí,No,"(id_pedido, numero_entrega) → ENTREGA(id_pedido, numero_entrega); (id_pedido, renglon) → DETALLE_PEDIDO(id_pedido, renglon); (id_bodega, id_lote_produccion) → INVENTARIO(id_bodega, id_lote_produccion)","Unidades asignadas a entrega, renglón, bodega y lote"
+DESPACHO_LOTE,id_bodega,Entero positivo,Sí,Sí,No,"(id_pedido, numero_entrega) → ENTREGA(id_pedido, numero_entrega); (id_pedido, renglon) → DETALLE_PEDIDO(id_pedido, renglon); (id_bodega, id_lote_produccion) → INVENTARIO(id_bodega, id_lote_produccion)","Unidades asignadas a entrega, renglón, bodega y lote"
+DESPACHO_LOTE,id_lote_produccion,Entero positivo,Sí,Sí,No,"(id_pedido, numero_entrega) → ENTREGA(id_pedido, numero_entrega); (id_pedido, renglon) → DETALLE_PEDIDO(id_pedido, renglon); (id_bodega, id_lote_produccion) → INVENTARIO(id_bodega, id_lote_produccion)","Unidades asignadas a entrega, renglón, bodega y lote"
+DESPACHO_LOTE,unidades_despachadas,Entero > 0,Sí,No,No,"(id_pedido, numero_entrega) → ENTREGA(id_pedido, numero_entrega); (id_pedido, renglon) → DETALLE_PEDIDO(id_pedido, renglon); (id_bodega, id_lote_produccion) → INVENTARIO(id_bodega, id_lote_produccion)","Unidades asignadas a entrega, renglón, bodega y lote"
