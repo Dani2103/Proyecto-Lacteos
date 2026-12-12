@@ -1,0 +1,916 @@
+{
+  "entidades": [
+    {
+      "g": "Acopio",
+      "n": "PRODUCTOR",
+      "p": "Persona o empresa proveedora de leche",
+      "pk": "id_productor",
+      "ak": "tipo_documento, numero_documento",
+      "attrs": [
+        "id_productor:ID",
+        "tipo_documento:T10",
+        "numero_documento:T30",
+        "nombre:T120",
+        "telefono?:T30"
+      ],
+      "fks": []
+    },
+    {
+      "g": "Acopio",
+      "n": "FINCA",
+      "p": "Unidad productiva de origen",
+      "pk": "id_finca",
+      "ak": "codigo_finca",
+      "attrs": [
+        "id_finca:ID",
+        "codigo_finca:T30",
+        "id_productor:ID",
+        "nombre:T120",
+        "municipio:T80",
+        "ubicacion?:T200"
+      ],
+      "fks": [
+        "id_productor → PRODUCTOR(id_productor)"
+      ]
+    },
+    {
+      "g": "Acopio",
+      "n": "CENTRO_ACOPIO",
+      "p": "Instalación receptora",
+      "pk": "id_centro",
+      "ak": "codigo_centro",
+      "attrs": [
+        "id_centro:ID",
+        "codigo_centro:T30",
+        "nombre:T120",
+        "municipio:T80"
+      ],
+      "fks": []
+    },
+    {
+      "g": "Acopio",
+      "n": "TANQUE",
+      "p": "Equipo de almacenamiento en un centro",
+      "pk": "id_tanque",
+      "ak": "codigo_tanque",
+      "attrs": [
+        "id_tanque:ID",
+        "codigo_tanque:T30",
+        "id_centro:ID",
+        "capacidad_l:DEC+"
+      ],
+      "fks": [
+        "id_centro → CENTRO_ACOPIO(id_centro)"
+      ]
+    },
+    {
+      "g": "Acopio",
+      "n": "RUTA",
+      "p": "Ruta logística identificable, de recolección o distribución",
+      "pk": "id_ruta",
+      "ak": "codigo_ruta",
+      "attrs": [
+        "id_ruta:ID",
+        "codigo_ruta:T30",
+        "nombre:T120",
+        "tipo:RUTA"
+      ],
+      "fks": []
+    },
+    {
+      "g": "Acopio",
+      "n": "LOTE_ACOPIO",
+      "p": "Mezcla trazable en un tanque durante un intervalo",
+      "pk": "id_lote_acopio",
+      "ak": "codigo_lote",
+      "attrs": [
+        "id_lote_acopio:ID",
+        "codigo_lote:T30",
+        "id_tanque:ID",
+        "fecha_apertura:TS",
+        "fecha_cierre?:TS",
+        "estado:E_ACOPIO"
+      ],
+      "fks": [
+        "id_tanque → TANQUE(id_tanque)"
+      ]
+    },
+    {
+      "g": "Acopio",
+      "n": "RECEPCION",
+      "p": "Ingreso de leche de una finca",
+      "pk": "id_recepcion",
+      "ak": "folio",
+      "attrs": [
+        "id_recepcion:ID",
+        "folio:T30",
+        "id_finca:ID",
+        "id_ruta?:ID",
+        "fecha_recepcion:TS",
+        "volumen_l:DEC+",
+        "temperatura_c:DEC_T"
+      ],
+      "fks": [
+        "id_finca → FINCA(id_finca)",
+        "id_ruta → RUTA(id_ruta)"
+      ]
+    },
+    {
+      "g": "Acopio",
+      "n": "RECEPCION_SIN_LOTE",
+      "p": "Recepción pendiente o rechazada, con su centro receptor",
+      "pk": "id_recepcion",
+      "ak": "",
+      "attrs": [
+        "id_recepcion:ID",
+        "id_centro:ID",
+        "estado:E_SIN_LOTE"
+      ],
+      "fks": [
+        "id_recepcion → RECEPCION(id_recepcion)",
+        "id_centro → CENTRO_ACOPIO(id_centro)"
+      ]
+    },
+    {
+      "g": "Acopio",
+      "n": "ASIGNACION_ACOPIO",
+      "p": "Recepción aceptada y asignada a un lote",
+      "pk": "id_recepcion",
+      "ak": "",
+      "attrs": [
+        "id_recepcion:ID",
+        "id_lote_acopio:ID"
+      ],
+      "fks": [
+        "id_recepcion → RECEPCION(id_recepcion)",
+        "id_lote_acopio → LOTE_ACOPIO(id_lote_acopio)"
+      ]
+    },
+    {
+      "g": "Acopio",
+      "n": "PRUEBA_CALIDAD",
+      "p": "Resultado individual de laboratorio por recepción",
+      "pk": "id_prueba",
+      "ak": "",
+      "attrs": [
+        "id_prueba:ID",
+        "id_recepcion:ID",
+        "codigo_muestra:T30",
+        "tipo_prueba:T50",
+        "fecha_prueba:TS",
+        "resultado:T80",
+        "unidad?:T20"
+      ],
+      "fks": [
+        "id_recepcion → RECEPCION(id_recepcion)"
+      ]
+    },
+    {
+      "g": "Producción",
+      "n": "PRODUCTO",
+      "p": "Producto terminado por SKU y presentación",
+      "pk": "id_producto",
+      "ak": "sku",
+      "attrs": [
+        "id_producto:ID",
+        "sku:T30",
+        "nombre:T120",
+        "presentacion:T60"
+      ],
+      "fks": []
+    },
+    {
+      "g": "Producción",
+      "n": "LOTE_PRODUCCION",
+      "p": "Fabricación de un producto terminado",
+      "pk": "id_lote_produccion",
+      "ak": "codigo_lote",
+      "attrs": [
+        "id_lote_produccion:ID",
+        "codigo_lote:T30",
+        "id_producto:ID",
+        "fecha_produccion:TS",
+        "vence_el:DATE",
+        "unidades_producidas:INT+"
+      ],
+      "fks": [
+        "id_producto → PRODUCTO(id_producto)"
+      ]
+    },
+    {
+      "g": "Producción",
+      "n": "CONSUMO_LECHE",
+      "p": "Litros de un lote de acopio dedicados al lote producido",
+      "pk": "id_lote_produccion, id_lote_acopio",
+      "ak": "",
+      "attrs": [
+        "id_lote_produccion:ID",
+        "id_lote_acopio:ID",
+        "volumen_l:DEC+"
+      ],
+      "fks": [
+        "id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion)",
+        "id_lote_acopio → LOTE_ACOPIO(id_lote_acopio)"
+      ]
+    },
+    {
+      "g": "Producción",
+      "n": "INSUMO",
+      "p": "Catálogo de ingredientes y materiales auxiliares",
+      "pk": "id_insumo",
+      "ak": "codigo_insumo",
+      "attrs": [
+        "id_insumo:ID",
+        "codigo_insumo:T30",
+        "nombre:T120",
+        "unidad_medida:T20"
+      ],
+      "fks": []
+    },
+    {
+      "g": "Producción",
+      "n": "LOTE_INSUMO",
+      "p": "Partida de insumo recibida",
+      "pk": "id_lote_insumo",
+      "ak": "codigo_lote",
+      "attrs": [
+        "id_lote_insumo:ID",
+        "codigo_lote:T30",
+        "id_insumo:ID",
+        "fecha_ingreso:TS",
+        "vence_el?:DATE",
+        "cantidad_ingresada:DEC+"
+      ],
+      "fks": [
+        "id_insumo → INSUMO(id_insumo)"
+      ]
+    },
+    {
+      "g": "Producción",
+      "n": "CONSUMO_INSUMO",
+      "p": "Cantidad acumulada de insumo usada por par de lotes",
+      "pk": "id_lote_produccion, id_lote_insumo",
+      "ak": "",
+      "attrs": [
+        "id_lote_produccion:ID",
+        "id_lote_insumo:ID",
+        "cantidad:DEC+"
+      ],
+      "fks": [
+        "id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion)",
+        "id_lote_insumo → LOTE_INSUMO(id_lote_insumo)"
+      ]
+    },
+    {
+      "g": "Inventario",
+      "n": "BODEGA",
+      "p": "Ubicación de almacenamiento",
+      "pk": "id_bodega",
+      "ak": "codigo_bodega",
+      "attrs": [
+        "id_bodega:ID",
+        "codigo_bodega:T30",
+        "nombre:T120"
+      ],
+      "fks": []
+    },
+    {
+      "g": "Inventario",
+      "n": "INVENTARIO",
+      "p": "Saldo de producto terminado por bodega y lote",
+      "pk": "id_bodega, id_lote_produccion",
+      "ak": "",
+      "attrs": [
+        "id_bodega:ID",
+        "id_lote_produccion:ID",
+        "unidades_disponibles:INT0"
+      ],
+      "fks": [
+        "id_bodega → BODEGA(id_bodega)",
+        "id_lote_produccion → LOTE_PRODUCCION(id_lote_produccion)"
+      ]
+    },
+    {
+      "g": "Inventario",
+      "n": "INVENTARIO_INSUMO",
+      "p": "Saldo de insumo por bodega y lote",
+      "pk": "id_bodega, id_lote_insumo",
+      "ak": "",
+      "attrs": [
+        "id_bodega:ID",
+        "id_lote_insumo:ID",
+        "cantidad_disponible:DEC0"
+      ],
+      "fks": [
+        "id_bodega → BODEGA(id_bodega)",
+        "id_lote_insumo → LOTE_INSUMO(id_lote_insumo)"
+      ]
+    },
+    {
+      "g": "Comercial",
+      "n": "CLIENTE",
+      "p": "Comprador de productos terminados",
+      "pk": "id_cliente",
+      "ak": "tipo_documento, numero_documento",
+      "attrs": [
+        "id_cliente:ID",
+        "tipo_documento:T10",
+        "numero_documento:T30",
+        "nombre:T120",
+        "tipo_cliente:T40"
+      ],
+      "fks": []
+    },
+    {
+      "g": "Comercial",
+      "n": "PEDIDO",
+      "p": "Solicitud comercial de un cliente",
+      "pk": "id_pedido",
+      "ak": "numero_pedido",
+      "attrs": [
+        "id_pedido:ID",
+        "numero_pedido:T30",
+        "id_cliente:ID",
+        "fecha_pedido:TS",
+        "estado:E_PEDIDO"
+      ],
+      "fks": [
+        "id_cliente → CLIENTE(id_cliente)"
+      ]
+    },
+    {
+      "g": "Comercial",
+      "n": "DETALLE_PEDIDO",
+      "p": "Renglón de producto, cantidad y precio pactado",
+      "pk": "id_pedido, renglon",
+      "ak": "",
+      "attrs": [
+        "id_pedido:ID",
+        "renglon:INT+",
+        "id_producto:ID",
+        "unidades_pedidas:INT+",
+        "precio_unitario_cop:MON"
+      ],
+      "fks": [
+        "id_pedido → PEDIDO(id_pedido)",
+        "id_producto → PRODUCTO(id_producto)"
+      ]
+    },
+    {
+      "g": "Comercial",
+      "n": "ENTREGA",
+      "p": "Entrega total o parcial de un pedido",
+      "pk": "id_pedido, numero_entrega",
+      "ak": "",
+      "attrs": [
+        "id_pedido:ID",
+        "numero_entrega:INT+",
+        "id_ruta?:ID",
+        "fecha_entrega?:TS",
+        "estado:E_ENTREGA"
+      ],
+      "fks": [
+        "id_pedido → PEDIDO(id_pedido)",
+        "id_ruta → RUTA(id_ruta)"
+      ]
+    },
+    {
+      "g": "Comercial",
+      "n": "DESPACHO_LOTE",
+      "p": "Unidades asignadas a entrega, renglón, bodega y lote",
+      "pk": "id_pedido, numero_entrega, renglon, id_bodega, id_lote_produccion",
+      "ak": "",
+      "attrs": [
+        "id_pedido:ID",
+        "numero_entrega:INT+",
+        "renglon:INT+",
+        "id_bodega:ID",
+        "id_lote_produccion:ID",
+        "unidades_despachadas:INT+"
+      ],
+      "fks": [
+        "(id_pedido, numero_entrega) → ENTREGA(id_pedido, numero_entrega)",
+        "(id_pedido, renglon) → DETALLE_PEDIDO(id_pedido, renglon)",
+        "(id_bodega, id_lote_produccion) → INVENTARIO(id_bodega, id_lote_produccion)"
+      ]
+    }
+  ],
+  "relaciones": [
+    [
+      "PRODUCTOR",
+      "FINCA",
+      "administra",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "FINCA",
+      "RECEPCION",
+      "origina",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "CENTRO_ACOPIO",
+      "TANQUE",
+      "contiene",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "TANQUE",
+      "LOTE_ACOPIO",
+      "almacena",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "RUTA",
+      "RECEPCION",
+      "recolecta",
+      "0..1",
+      "0..N",
+      0
+    ],
+    [
+      "RECEPCION",
+      "RECEPCION_SIN_LOTE",
+      "queda pendiente/rechazada",
+      "1",
+      "0..1",
+      1
+    ],
+    [
+      "CENTRO_ACOPIO",
+      "RECEPCION_SIN_LOTE",
+      "recibe",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "RECEPCION",
+      "ASIGNACION_ACOPIO",
+      "se acepta",
+      "1",
+      "0..1",
+      1
+    ],
+    [
+      "LOTE_ACOPIO",
+      "ASIGNACION_ACOPIO",
+      "agrupa",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "RECEPCION",
+      "PRUEBA_CALIDAD",
+      "se analiza",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "PRODUCTO",
+      "LOTE_PRODUCCION",
+      "se fabrica",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "LOTE_ACOPIO",
+      "CONSUMO_LECHE",
+      "aporta",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "LOTE_PRODUCCION",
+      "CONSUMO_LECHE",
+      "requiere leche",
+      "1",
+      "1..N",
+      1
+    ],
+    [
+      "INSUMO",
+      "LOTE_INSUMO",
+      "se recibe",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "LOTE_INSUMO",
+      "CONSUMO_INSUMO",
+      "aporta",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "LOTE_PRODUCCION",
+      "CONSUMO_INSUMO",
+      "usa",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "BODEGA",
+      "INVENTARIO",
+      "almacena",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "LOTE_PRODUCCION",
+      "INVENTARIO",
+      "se almacena",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "BODEGA",
+      "INVENTARIO_INSUMO",
+      "almacena",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "LOTE_INSUMO",
+      "INVENTARIO_INSUMO",
+      "se almacena",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "CLIENTE",
+      "PEDIDO",
+      "solicita",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "PEDIDO",
+      "DETALLE_PEDIDO",
+      "contiene",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "PRODUCTO",
+      "DETALLE_PEDIDO",
+      "se solicita",
+      "1",
+      "0..N",
+      0
+    ],
+    [
+      "PEDIDO",
+      "ENTREGA",
+      "genera",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "RUTA",
+      "ENTREGA",
+      "distribuye",
+      "0..1",
+      "0..N",
+      0
+    ],
+    [
+      "ENTREGA",
+      "DESPACHO_LOTE",
+      "incluye",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "DETALLE_PEDIDO",
+      "DESPACHO_LOTE",
+      "se despacha",
+      "1",
+      "0..N",
+      1
+    ],
+    [
+      "INVENTARIO",
+      "DESPACHO_LOTE",
+      "abastece",
+      "1",
+      "0..N",
+      1
+    ]
+  ],
+  "requerimientos": [
+    [
+      "RF01",
+      "Productor / acopio",
+      "Registrar productores, fincas y ubicación de origen.",
+      "Consultar finca y productor a partir de una recepción.",
+      "PRODUCTOR, FINCA",
+      "F1 §1; F3 p.6"
+    ],
+    [
+      "RF02",
+      "Acopio / logística",
+      "Registrar centros, tanques, rutas, recepciones, volumen y fecha/hora.",
+      "Recuperar centro, tanque (si aceptada), finca, ruta y litros por folio.",
+      "CENTRO_ACOPIO, TANQUE, RUTA, RECEPCION",
+      "F1 §1; F2 p.3"
+    ],
+    [
+      "RF03",
+      "Calidad / acopio",
+      "Registrar pruebas fisicoquímicas y microbiológicas y decisión de aceptación.",
+      "Consultar pruebas y estado de cada recepción; no consumir leche rechazada.",
+      "PRUEBA_CALIDAD, RECEPCION_SIN_LOTE, ASIGNACION_ACOPIO",
+      "F1 §1; F3 pp.7–8"
+    ],
+    [
+      "RF04",
+      "Acopio",
+      "Identificar lotes de acopio, tanque e intervalo de almacenamiento.",
+      "Rastrear recepciones aceptadas de un lote y ventana temporal.",
+      "LOTE_ACOPIO, ASIGNACION_ACOPIO",
+      "F1 §7.2; F4 pp.5–6"
+    ],
+    [
+      "RF05",
+      "Producción",
+      "Registrar productos, lotes de fabricación, rendimiento y consumo de leche.",
+      "Recuperar todos los lotes de acopio y cantidades de un lote producido. Comparar unidades con consumo en L.",
+      "PRODUCTO, LOTE_PRODUCCION, CONSUMO_LECHE",
+      "F1 §1; F2 p.3"
+    ],
+    [
+      "RF06",
+      "Producción / compras",
+      "Registrar insumos, lote de ingreso y cantidades consumidas.",
+      "Reconstruir insumos utilizados y cantidades en su unidad.",
+      "INSUMO, LOTE_INSUMO, CONSUMO_INSUMO",
+      "F1 §1; F2 p.3"
+    ],
+    [
+      "RF07",
+      "Bodega",
+      "Consultar existencias de materia prima y productos, por ubicación y vencimiento.",
+      "Obtener saldo de leche por tanque y lote, insumos y productos por bodega; identificar vencimientos.",
+      "LOTE_ACOPIO, CONSUMO_LECHE, INVENTARIO, INVENTARIO_INSUMO",
+      "F1 §1; F2 p.3"
+    ],
+    [
+      "RF08",
+      "Comercial",
+      "Registrar clientes, pedidos, renglones, cantidades y precio pactado.",
+      "Consultar pedido completo y valor de cada renglón (cantidad × precio).",
+      "CLIENTE, PEDIDO, DETALLE_PEDIDO",
+      "F1 §1; F2 p.3"
+    ],
+    [
+      "RF09",
+      "Distribución",
+      "Registrar entregas totales o parciales y lote real por renglón y bodega.",
+      "Identificar clientes que recibieron unidades del lote X y ruta de entrega.",
+      "ENTREGA, DESPACHO_LOTE, INVENTARIO, RUTA",
+      "F1 §1; F3 p.8"
+    ],
+    [
+      "RF10",
+      "Calidad / gerencia",
+      "Consultar trazabilidad en ambos sentidos y resultados de almacenamiento.",
+      "Trazar producto → lote → acopio → origen, y clientes entregados; vincular mediciones por lote/tanque/fecha.",
+      "Cadena completa; interfaz IoT",
+      "F1 §7.2; F4 p.11"
+    ],
+    [
+      "RF11",
+      "Gerencia",
+      "Analizar calidad, rendimiento, ventas y disponibilidad.",
+      "Obtener totales por fecha, SKU, centro y cliente sin duplicar cantidades al reunir tablas.",
+      "Vista analítica futura",
+      "F1 §§3,5"
+    ]
+  ],
+  "reglas": [
+    [
+      "RN01",
+      "Cada finca tiene un productor; un productor puede registrar varias fincas.",
+      "Validar propietario único e historia de cambios.",
+      "RF01"
+    ],
+    [
+      "RN02",
+      "Cada tanque pertenece a un centro; capacidad positiva y código único.",
+      "Validar traslado o baja de tanques.",
+      "RF02, RF04"
+    ],
+    [
+      "RN03",
+      "Cada recepción corresponde a una finca y opcionalmente a una ruta de recolección. Volumen > 0, fecha y temperatura obligatorias.",
+      "Validar unidades, precisión y rango de temperatura permitido.",
+      "RF02"
+    ],
+    [
+      "RN04",
+      "Al recibir leche se crea exactamente una rama: pendiente/rechazada o asignada a acopio. Al aceptar se sustituye atómicamente la rama y se exige mismo centro receptor.",
+      "Validar recepción completa sin fraccionamiento; responsable de aceptación.",
+      "RF02, RF03"
+    ],
+    [
+      "RN05",
+      "Un lote de acopio agrupa recepciones aceptadas, ocupa un tanque, sin intervalos activos superpuestos; para liberar exige ≥1 recepción.",
+      "Validar mezcla, transferencias y simultaneidad.",
+      "RF04"
+    ],
+    [
+      "RN06",
+      "Toda prueba corresponde a una recepción; varias pruebas o repeticiones pueden compartir muestra.",
+      "Validar catálogo, unidades y umbrales por prueba; no inferirlos.",
+      "RF03"
+    ],
+    [
+      "RN07",
+      "Cada lote producido pertenece a un SKU, tiene fecha de producción, vencimiento posterior y al menos un consumo de leche liberada.",
+      "Validar producción de múltiples SKU por proceso.",
+      "RF05"
+    ],
+    [
+      "RN08",
+      "Consumo por pareja acopio–producción; litros > 0; total no supera litros aceptados disponibles; no consumir antes de recepción ni después de vencimiento aplicable.",
+      "Validar mermas y política de vida útil de leche.",
+      "RF05, RF07"
+    ],
+    [
+      "RN09",
+      "Cada lote de insumo pertenece a un insumo; consumo por pareja producción–insumo, en unidad de catálogo; no exceder disponibilidad.",
+      "Validar conversiones, compras, lotes de proveedor y mermas.",
+      "RF06, RF07"
+    ],
+    [
+      "RN10",
+      "Saldos por bodega y lote (cero permitido); leche disponible = suma recibida aceptada − suma consumida, sin mermas en v1.",
+      "Validar transferencias y ajustes; movimientos auditables en próxima fase.",
+      "RF07"
+    ],
+    [
+      "RN11",
+      "Cada pedido pertenece a un cliente y un renglón identifica un producto; un pedido confirmado tiene al menos un detalle.",
+      "Validar líneas duplicadas y política de precios.",
+      "RF08"
+    ],
+    [
+      "RN12",
+      "Precio unitario pactado en COP no negativo, fijo para el renglón; el total es derivado. No constituye factura.",
+      "Validar moneda, impuestos y descuentos.",
+      "RF08, RF11"
+    ],
+    [
+      "RN13",
+      "Entrega depende de pedido; número local único; ruta de distribución opcional. Entregada exige fecha; despachada/entregada requiere al menos un despacho.",
+      "Validar entregas mixtas y estados.",
+      "RF09"
+    ],
+    [
+      "RN14",
+      "Despacho vincula renglón y entrega del mismo pedido con bodega–lote; producto debe coincidir y no estar vencido; saldo suficiente y cantidad acumulada ≤ solicitada.",
+      "Validar devoluciones, sobreentrega y corte por cancelación.",
+      "RF09"
+    ],
+    [
+      "RN15",
+      "Cada operación de consumo o despacho y ajuste de saldo debe ejecutarse atómicamente con control de concurrencia.",
+      "Validar estrategia de bloqueo, auditoría e idempotencia.",
+      "RF07, RF09"
+    ],
+    [
+      "RN16",
+      "Clave de integración requerida: lote de acopio + tanque + fecha/hora de recepción; folio/id_recepcion desambigua cuando coinciden horas. Lecturas se enlazan por tanque e intervalo, no por temperatura de llegada.",
+      "Validar mapeo dataset ↔ tanque y reloj/zona horaria; no usar fecha sola como PK.",
+      "RF10"
+    ],
+    [
+      "RN17",
+      "No eliminar filas operativas referenciadas; catálogos conservar identidad e histórico; cancelaciones por estado.",
+      "Validar política legal/operativa de retención antes de implementar.",
+      "RNF01, RNF06"
+    ]
+  ],
+  "decisiones": [
+    [
+      "D01",
+      "Alcance transaccional",
+      "BD relacional para maestros y operaciones; telemetría alta frecuencia queda en NoSQL.",
+      "Separación OLTP/IoT conforme F1 §§4,7.2.",
+      "Dependemos del contrato IoT para RF10.",
+      "Documentado"
+    ],
+    [
+      "D02",
+      "Identificadores",
+      "PK ID y claves de negocio AK; claves compuestas en dependientes y puentes.",
+      "Estabilidad; comparación con códigos naturales reutilizables.",
+      "Control UNIQUE NOT NULL; no reemplazar FK por nombre.",
+      "Propuesto"
+    ],
+    [
+      "D03",
+      "Recepción y normalización",
+      "Separar RECEPCION_SIN_LOTE y ASIGNACION_ACOPIO (XOR).",
+      "Evita centro repetido: lote → tanque → centro; conserva recepción no asignada.",
+      "Exige transacción y validación de recepción no dividida.",
+      "Propuesto"
+    ],
+    [
+      "D04",
+      "Lote de acopio",
+      "Un tanque por lote, admite múltiples recepciones y no superposición.",
+      "Representa mezcla y ventana temporal para IoT.",
+      "Si hay transferencias o división, crear EVENTO_ALMACEN y asignación N:M con volumen.",
+      "Por validar"
+    ],
+    [
+      "D05",
+      "Consumos N:M",
+      "Puentes CONSUMO_LECHE y CONSUMO_INSUMO con cantidades acumuladas por pareja.",
+      "Evita listas y conserva genealogía; alternativa FK única pierde mezcla.",
+      "La granularidad no guarda eventos individuales.",
+      "Propuesto"
+    ],
+    [
+      "D06",
+      "Inventario",
+      "Saldo por bodega/lote y saldo lácteo derivado.",
+      "Evita repetir stock en PRODUCTO; separa producto terminado e insumo.",
+      "Bitácora de movimientos, mermas y ajustes queda pendiente.",
+      "Por validar"
+    ],
+    [
+      "D07",
+      "Pedido y despacho",
+      "Llaves locales por pedido y FK compuestas; entrega separada de renglón.",
+      "Permite entregas parciales y trazabilidad del lote efectivamente entregado.",
+      "Validar correspondencia SKU y cantidades entre relaciones.",
+      "Propuesto"
+    ],
+    [
+      "D08",
+      "Ruta logística",
+      "Catálogo RUTA y FK opcional en recepción y entrega.",
+      "Atiende alcance nombrado; no obliga a inventar paradas, vehículos ni conductores.",
+      "Detallar recorridos y zona más adelante.",
+      "Por validar"
+    ],
+    [
+      "D09",
+      "Telemetría",
+      "Vista de integración con códigos, fecha de recepción y ventana del lote.",
+      "Reúne con NoSQL usando tanque y timestamp, no replica lecturas en SQL.",
+      "Vinculación real y desambiguación a validar con el CSV.",
+      "Documentado / propuesto"
+    ],
+    [
+      "D10",
+      "Comercial",
+      "Precio pactado por renglón; ventas operativas derivadas de entregas.",
+      "Preserva historia sin dependencia SKU → precio de venta.",
+      "Facturas e impuestos no son alcance de este diseño.",
+      "Por validar"
+    ],
+    [
+      "D11",
+      "Calidad",
+      "Prueba por resultado individual, unidad opcional.",
+      "No asumir unidad única por tipo sin catálogo confirmado.",
+      "Si tipo determina unidad, extraer TIPO_PRUEBA antes de declarar FNBC.",
+      "Por validar"
+    ],
+    [
+      "D12",
+      "FNBC",
+      "Revisar todas las claves candidatas y determinantes declarados.",
+      "Criterio formal, no solo PK ni ausencia visual de duplicado.",
+      "Reevaluar con reglas validadas; no se certifica con datos de muestra.",
+      "Propuesto"
+    ]
+  ]
+}
