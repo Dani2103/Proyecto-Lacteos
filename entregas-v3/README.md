@@ -80,8 +80,10 @@ El script realiza validación y transformación primero; solo con --dsn llama ps
 |---|---|
 | Auditoría estructural y transformación Python | Ejecutada, éxito con observaciones temporales |
 | Compilación de scripts Python | Ejecutada |
-| DDL, carga COPY y conteos en servidor PostgreSQL | Preparados; ejecución pendiente en instancia |
-| Pruebas negativas PK, FK, dominio, tanque/sensor y EXPLAIN | SQL preparado; pendiente ejecución y captura de evidencia |
+| DDL, carga COPY y conteos PostgreSQL 17.12 | Ejecutados correctamente en backend nativo autónomo local |
+| Pruebas negativas PK, FK, dominio, tanque/sensor y EXPLAIN | Ejecutadas correctamente; evidencia capturada |
+
+**Ejecución comprobada (17 dic 2026):** base lacteos_valle creada en PostgreSQL nativo 17.12 (modo autónomo de usuario único), 10 tablas, 13.678 filas, 3 vistas, 4 pruebas negativas y 2 planes de ejecución. Se usó modo local autónomo porque el entorno no permite abrir sockets. Validación independiente con PGlite 0.6.3 (PostgreSQL 19.0 compilado a WebAssembly). Consultar [evidencia estructurada](evidencia_postgresql.json) y [registro nativo](evidencia_postgresql_17.txt). El motor usó Bitmap Index Scan para idx_lecturas_lote_fecha y escaneo secuencial en eventos, según la muestra. El servicio PostgreSQL no queda publicado ni conectado al sitio estático.
 
 ## 6. Bitácora de decisiones (17 dic 2026)
 
@@ -93,8 +95,8 @@ El script realiza validación y transformación primero; solo con --dsn llama ps
 | D16 | Catálogo tipo/magnitud/unidad y detalle de medición | Atomicidad, preservación de identidad y reducción de redundancia; revisar cambios de unidad. |
 | D17 | Conservar anomalías temporales y centros distintos | 1320 y 15 casos observados; pendientes de validación funcional. |
 | D18 | Integridad, RESTRICT, asociaciones históricas inmutables y vistas | Evitar incoherencias; traslados requieren modelar historia. |
-| D19 | B-tree según accesos, sin particiones iniciales | Carga medida pequeña; revisar planes en PostgreSQL. |
-| D20 | Carga transaccional y documentación de pruebas | No se acredita implementación en instancia hasta ejecutar y guardar evidencia. |
+| D19 | B-tree según accesos, sin particiones iniciales | Carga medida pequeña; planes ejecutados; revisión a mayor escala pendiente. |
+| D20 | Carga transaccional y documentación de pruebas | Implementación local en PostgreSQL 17.12, corroborada en PGlite; no es servicio desplegado. |
 
 ## 7. Fuente docente
 

@@ -1,0 +1,326 @@
+{
+  "engine": {
+    "version": "PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+    "current_database": "postgres"
+  },
+  "environment": "PostgreSQL embebido WebAssembly (PGlite 0.6.3); no servidor TCP",
+  "ddl": "OK",
+  "copy": [
+    {
+      "table": "centros_acopio",
+      "rows": 3
+    },
+    {
+      "table": "productores",
+      "rows": 10
+    },
+    {
+      "table": "tanques",
+      "rows": 5
+    },
+    {
+      "table": "lotes",
+      "rows": 30
+    },
+    {
+      "table": "tipos_sensor",
+      "rows": 5
+    },
+    {
+      "table": "sensores",
+      "rows": 35
+    },
+    {
+      "table": "lecturas_sensores",
+      "rows": 1680
+    },
+    {
+      "table": "mediciones_sensor",
+      "rows": 11760
+    },
+    {
+      "table": "pruebas_calidad",
+      "rows": 50
+    },
+    {
+      "table": "eventos_operativos",
+      "rows": 100
+    }
+  ],
+  "validation": "OK",
+  "notices": [
+    "OK: PK duplicada",
+    "OK: FK huérfana",
+    "OK: dominio",
+    "OK: consistencia tanque/sensor"
+  ],
+  "results": [
+    {
+      "rows": [
+        {
+          "tabla": "centros_acopio",
+          "count": 3
+        },
+        {
+          "tabla": "productores",
+          "count": 10
+        },
+        {
+          "tabla": "tanques",
+          "count": 5
+        },
+        {
+          "tabla": "lotes",
+          "count": 30
+        },
+        {
+          "tabla": "tipos_sensor",
+          "count": 5
+        },
+        {
+          "tabla": "sensores",
+          "count": 35
+        },
+        {
+          "tabla": "lecturas_sensores",
+          "count": 1680
+        },
+        {
+          "tabla": "mediciones_sensor",
+          "count": 11760
+        },
+        {
+          "tabla": "pruebas_calidad",
+          "count": 50
+        },
+        {
+          "tabla": "eventos_operativos",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "lecturas_anteriores_recepcion": 1320
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "lotes_centro_distinto": 15
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "lote_id": "LT-2026-0001",
+          "productor_id": "PROD-001",
+          "nombre_ficticio": "Productor Demo 01",
+          "tanque_id": "TAN-001",
+          "centro_receptor": "CA-01",
+          "volumen_litros": "1151.000"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "QUERY PLAN": "Sort  (cost=29.38..29.62 rows=96 width=58) (actual time=0.314..0.361 rows=96.00 loops=1)"
+        },
+        {
+          "QUERY PLAN": "  Sort Key: fecha_hora"
+        },
+        {
+          "QUERY PLAN": "  Sort Method: quicksort  Memory: 32kB"
+        },
+        {
+          "QUERY PLAN": "  Buffers: shared hit=8"
+        },
+        {
+          "QUERY PLAN": "  ->  Bitmap Heap Scan on lecturas_sensores  (cost=5.02..26.22 rows=96 width=58) (actual time=0.127..0.200 rows=96.00 loops=1)"
+        },
+        {
+          "QUERY PLAN": "        Recheck Cond: ((lote_id)::text = 'LT-2026-0001'::text)"
+        },
+        {
+          "QUERY PLAN": "        Heap Blocks: exact=6"
+        },
+        {
+          "QUERY PLAN": "        Buffers: shared hit=8"
+        },
+        {
+          "QUERY PLAN": "        ->  Bitmap Index Scan on idx_lecturas_lote_fecha  (cost=0.00..5.00 rows=96 width=0) (actual time=0.064..0.065 rows=96.00 loops=1)"
+        },
+        {
+          "QUERY PLAN": "              Index Cond: ((lote_id)::text = 'LT-2026-0001'::text)"
+        },
+        {
+          "QUERY PLAN": "              Index Searches: 1"
+        },
+        {
+          "QUERY PLAN": "              Buffers: shared hit=2"
+        },
+        {
+          "QUERY PLAN": "Planning:"
+        },
+        {
+          "QUERY PLAN": "  Buffers: shared hit=37"
+        },
+        {
+          "QUERY PLAN": "Planning Time: 0.363 ms"
+        },
+        {
+          "QUERY PLAN": "Execution Time: 0.457 ms"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "QUERY PLAN": "Sort  (cost=4.62..4.64 rows=8 width=130) (actual time=0.171..0.183 rows=11.00 loops=1)"
+        },
+        {
+          "QUERY PLAN": "  Sort Key: fecha_hora"
+        },
+        {
+          "QUERY PLAN": "  Sort Method: quicksort  Memory: 26kB"
+        },
+        {
+          "QUERY PLAN": "  Buffers: shared hit=3"
+        },
+        {
+          "QUERY PLAN": "  ->  Seq Scan on eventos_operativos  (cost=0.00..4.50 rows=8 width=130) (actual time=0.048..0.082 rows=11.00 loops=1)"
+        },
+        {
+          "QUERY PLAN": "        Filter: ((fecha_hora >= '2026-11-05 00:00:00+00'::timestamp with time zone) AND ((tanque_id)::text = 'TAN-001'::text))"
+        },
+        {
+          "QUERY PLAN": "        Rows Removed by Filter: 89"
+        },
+        {
+          "QUERY PLAN": "        Buffers: shared hit=3"
+        },
+        {
+          "QUERY PLAN": "Planning:"
+        },
+        {
+          "QUERY PLAN": "  Buffers: shared hit=45"
+        },
+        {
+          "QUERY PLAN": "Planning Time: 0.278 ms"
+        },
+        {
+          "QUERY PLAN": "Execution Time: 0.209 ms"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "table_name": "centros_acopio",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "eventos_operativos",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "lecturas_sensores",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "lotes",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "mediciones_sensor",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "productores",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "pruebas_calidad",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "sensores",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "tanques",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "tipos_sensor",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "v_alertas_calidad_datos",
+      "table_type": "VIEW"
+    },
+    {
+      "table_name": "v_telemetria",
+      "table_type": "VIEW"
+    },
+    {
+      "table_name": "v_trazabilidad_lote",
+      "table_type": "VIEW"
+    }
+  ],
+  "validacion_nativa": {
+    "motor": "PostgreSQL 17.12 x86_64",
+    "base": "lacteos_valle",
+    "modo": "backend autónomo de usuario único, almacenamiento local; sin servicio TCP",
+    "ddl": "OK",
+    "carga": "OK",
+    "validacion": "OK",
+    "errores_fatales": 0,
+    "conteos": {
+      "centros_acopio": 3,
+      "productores": 10,
+      "tanques": 5,
+      "lotes": 30,
+      "tipos_sensor": 5,
+      "sensores": 35,
+      "lecturas_sensores": 1680,
+      "mediciones_sensor": 11760,
+      "pruebas_calidad": 50,
+      "eventos_operativos": 100
+    },
+    "pruebas_negativas": "bloques DO ejecutados sin excepción no controlada; corroborados con PGlite",
+    "plan_ejecucion": [
+      "Sort  (cost=29.38..29.62 rows=96 width=58) (actual time=0.107..0.111 rows=96 loops=1)",
+      "  Sort Key: fecha_hora",
+      "  Sort Method: quicksort  Memory: 32kB",
+      "  Buffers: shared hit=6 read=2",
+      "  ->  Bitmap Heap Scan on lecturas_sensores  (cost=5.02..26.22 rows=96 width=58) (actual time=0.074..0.089 rows=96 loops=1)",
+      "        Recheck Cond: ((lote_id)::text = 'LT-2026-0001'::text)",
+      "        Heap Blocks: exact=6",
+      "        Buffers: shared hit=6 read=2",
+      "        ->  Bitmap Index Scan on idx_lecturas_lote_fecha  (cost=0.00..5.00 rows=96 width=0) (actual time=0.068..0.068 rows=96 loops=1)",
+      "              Index Cond: ((lote_id)::text = 'LT-2026-0001'::text)",
+      "              Buffers: shared read=2",
+      "Planning:",
+      "  Buffers: shared hit=40",
+      "Planning Time: 0.137 ms",
+      "Execution Time: 0.128 ms",
+      "Sort  (cost=4.62..4.64 rows=8 width=130) (actual time=0.018..0.019 rows=11 loops=1)",
+      "  Sort Key: fecha_hora",
+      "  Sort Method: quicksort  Memory: 26kB",
+      "  Buffers: shared hit=3",
+      "  ->  Seq Scan on eventos_operativos  (cost=0.00..4.50 rows=8 width=130) (actual time=0.007..0.015 rows=11 loops=1)",
+      "        Filter: ((fecha_hora >= '2026-11-04 19:00:00-05'::timestamp with time zone) AND ((tanque_id)::text = 'TAN-001'::text))",
+      "        Rows Removed by Filter: 89",
+      "        Buffers: shared hit=3",
+      "Planning:",
+      "  Buffers: shared hit=48",
+      "Planning Time: 0.088 ms",
+      "Execution Time: 0.025 ms"
+    ]
+  }
+}

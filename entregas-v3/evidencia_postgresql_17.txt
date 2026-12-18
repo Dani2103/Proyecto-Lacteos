@@ -1,0 +1,136 @@
+=== CREACIÓN DE BASE ===
+
+PostgreSQL stand-alone backend 17.12
+backend> backend> 2026-12-17 21:07:23.325 -05 [6] LOG:  checkpoint starting: shutdown immediate
+2026-12-17 21:07:23.435 -05 [6] LOG:  checkpoint complete: wrote 938 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.032 s, sync=0.073 s, total=0.111 s; sync files=301, longest=0.029 s, average=0.001 s; distance=4340 kB, estimate=4340 kB; lsn=0/1945450, redo lsn=0/1945450
+
+=== DDL ===
+
+PostgreSQL stand-alone backend 17.12
+backend> backend> 2026-12-17 21:07:35.235 -05 [6] LOG:  checkpoint starting: shutdown immediate
+2026-12-17 21:07:35.283 -05 [6] LOG:  checkpoint complete: wrote 115 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.042 s, total=0.050 s; sync files=108, longest=0.003 s, average=0.001 s; distance=604 kB, estimate=604 kB; lsn=0/19DC558, redo lsn=0/19DC558
+
+=== CARGA CSV ===
+
+PostgreSQL stand-alone backend 17.12
+backend> backend> backend> backend> backend> backend> backend> backend> backend> backend> backend> backend> backend> 2026-12-17 21:07:35.650 -05 [7] LOG:  checkpoint starting: shutdown immediate
+2026-12-17 21:07:35.669 -05 [7] LOG:  checkpoint complete: wrote 310 buffers (1.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.007 s, total=0.020 s; sync files=48, longest=0.002 s, average=0.001 s; distance=3676 kB, estimate=3676 kB; lsn=0/1D73698, redo lsn=0/1D73698
+
+=== VALIDACIÓN ===
+
+PostgreSQL stand-alone backend 17.12
+backend> 	 1: tabla	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2: count	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "centros_acopio"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "3"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "productores"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "10"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "tanques"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "5"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "lotes"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "30"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "tipos_sensor"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "5"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "sensores"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "35"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "lecturas_sensores"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "1680"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "mediciones_sensor"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "11760"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "pruebas_calidad"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "50"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1:  = "eventos_operativos"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 2:  = "100"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1: lecturas_anteriores_recepcion	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1: lecturas_anteriores_recepcion = "1320"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1: lotes_centro_distinto	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1: lotes_centro_distinto = "15"	(typeid = 20, len = 8, typmod = -1, byval = t)
+	----
+	 1: lote_id	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 2: productor_id	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 3: nombre_ficticio	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: tanque_id	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 5: centro_receptor	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 6: volumen_litros	(typeid = 1700, len = -1, typmod = 786439, byval = f)
+	----
+	 1: lote_id = "LT-2026-0001"	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 2: productor_id = "PROD-001"	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 3: nombre_ficticio = "Productor Demo 01"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	 4: tanque_id = "TAN-001"	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 5: centro_receptor = "CA-01"	(typeid = 1043, len = -1, typmod = 36, byval = f)
+	 6: volumen_litros = "1151.000"	(typeid = 1700, len = -1, typmod = 786439, byval = f)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Sort  (cost=29.38..29.62 rows=96 width=58) (actual time=0.107..0.111 rows=96 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Key: fecha_hora"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Method: quicksort  Memory: 32kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=6 read=2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Bitmap Heap Scan on lecturas_sensores  (cost=5.02..26.22 rows=96 width=58) (actual time=0.074..0.089 rows=96 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Recheck Cond: ((lote_id)::text = 'LT-2026-0001'::text)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Heap Blocks: exact=6"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=6 read=2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        ->  Bitmap Index Scan on idx_lecturas_lote_fecha  (cost=0.00..5.00 rows=96 width=0) (actual time=0.068..0.068 rows=96 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Index Cond: ((lote_id)::text = 'LT-2026-0001'::text)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "              Buffers: shared read=2"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=40"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.137 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 0.128 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Sort  (cost=4.62..4.64 rows=8 width=130) (actual time=0.018..0.019 rows=11 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Key: fecha_hora"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Sort Method: quicksort  Memory: 26kB"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=3"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  ->  Seq Scan on eventos_operativos  (cost=0.00..4.50 rows=8 width=130) (actual time=0.007..0.015 rows=11 loops=1)"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Filter: ((fecha_hora >= '2026-11-04 19:00:00-05'::timestamp with time zone) AND ((tanque_id)::text = 'TAN-001'::text))"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Rows Removed by Filter: 89"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=3"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning:"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=48"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Planning Time: 0.088 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+	 1: QUERY PLAN = "Execution Time: 0.025 ms"	(typeid = 25, len = -1, typmod = -1, byval = f)
+	----
+backend> 2026-12-17 21:07:35.869 -05 [8] LOG:  checkpoint starting: shutdown immediate
+2026-12-17 21:07:35.878 -05 [8] LOG:  checkpoint complete: wrote 218 buffers (1.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.005 s, total=0.011 s; sync files=31, longest=0.002 s, average=0.001 s; distance=569 kB, estimate=569 kB; lsn=0/1E01C38, redo lsn=0/1E01C38
