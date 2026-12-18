@@ -1,0 +1,435 @@
+{
+  "tablas": {
+    "centros_acopio": [
+      {
+        "atributo": "centro_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Identificador original del centro"
+      },
+      {
+        "atributo": "nombre",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Nombre del centro"
+      },
+      {
+        "atributo": "municipio",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Municipio del centro"
+      },
+      {
+        "atributo": "departamento",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Departamento del centro"
+      }
+    ],
+    "productores": [
+      {
+        "atributo": "productor_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Identificador original del productor"
+      },
+      {
+        "atributo": "nombre_ficticio",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Nombre demostrativo"
+      },
+      {
+        "atributo": "centro_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES centros_acopio(centro_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Centro asociado al productor; no necesariamente receptor del lote"
+      },
+      {
+        "atributo": "tipo_unidad",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Tipo de unidad productiva"
+      }
+    ],
+    "tanques": [
+      {
+        "atributo": "tanque_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Identificador original del tanque"
+      },
+      {
+        "atributo": "centro_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES centros_acopio(centro_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Centro propietario del tanque"
+      },
+      {
+        "atributo": "codigo",
+        "tipo": "text",
+        "restriccion": "NOT NULL UNIQUE",
+        "descripcion": "Código operativo"
+      },
+      {
+        "atributo": "capacidad_litros",
+        "tipo": "numeric(12,3)",
+        "restriccion": "NOT NULL CHECK (capacidad_litros > 0)",
+        "descripcion": "Capacidad nominal en litros"
+      },
+      {
+        "atributo": "material",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Material del tanque"
+      },
+      {
+        "atributo": "estado_operativo",
+        "tipo": "text",
+        "restriccion": "NOT NULL CHECK (estado_operativo IN ('activo', 'mantenimiento_programado'))",
+        "descripcion": "Estado operativo observado"
+      },
+      {
+        "atributo": "fecha_instalacion",
+        "tipo": "date",
+        "restriccion": "NOT NULL",
+        "descripcion": "Fecha de instalación"
+      }
+    ],
+    "lotes": [
+      {
+        "atributo": "lote_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Identificador original de lote"
+      },
+      {
+        "atributo": "productor_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES productores(productor_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Productor de origen"
+      },
+      {
+        "atributo": "tanque_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES tanques(tanque_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Tanque asociado al lote"
+      },
+      {
+        "atributo": "fecha_recepcion",
+        "tipo": "timestamptz",
+        "restriccion": "NOT NULL",
+        "descripcion": "Fecha/hora de recepción original UTC"
+      },
+      {
+        "atributo": "volumen_litros",
+        "tipo": "numeric(12,3)",
+        "restriccion": "NOT NULL CHECK (volumen_litros > 0)",
+        "descripcion": "Volumen de leche en litros"
+      },
+      {
+        "atributo": "estado_lote",
+        "tipo": "text",
+        "restriccion": "NOT NULL CHECK (estado_lote IN ('despachado', 'en_almacenamiento', 'en_proceso'))",
+        "descripcion": "Estado observado de lote"
+      },
+      {
+        "atributo": "origen_dato",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Procedencia declarada por el archivo; simulado en la muestra"
+      }
+    ],
+    "tipos_sensor": [
+      {
+        "atributo": "tipo_sensor",
+        "tipo": "text",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Tipo de dispositivo del catálogo fuente"
+      },
+      {
+        "atributo": "variable",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Magnitud medida"
+      },
+      {
+        "atributo": "unidad",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Unidad original de la magnitud"
+      }
+    ],
+    "sensores": [
+      {
+        "atributo": "sensor_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Identificador original del sensor"
+      },
+      {
+        "atributo": "tanque_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES tanques(tanque_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Tanque al que pertenece el sensor"
+      },
+      {
+        "atributo": "tipo_sensor",
+        "tipo": "text",
+        "restriccion": "NOT NULL REFERENCES tipos_sensor(tipo_sensor) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Tipo y magnitud del catálogo"
+      },
+      {
+        "atributo": "ubicacion",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Ubicación física del dispositivo"
+      },
+      {
+        "atributo": "estado",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Estado declarado del sensor"
+      },
+      {
+        "atributo": "origen_dato",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Procedencia declarada por el archivo; simulado en la muestra"
+      }
+    ],
+    "lecturas_sensores": [
+      {
+        "atributo": "lectura_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "ID original del documento de lecturas"
+      },
+      {
+        "atributo": "lote_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES lotes(lote_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Lote asociado por origen; tanque se obtiene del lote"
+      },
+      {
+        "atributo": "fecha_hora",
+        "tipo": "timestamptz",
+        "restriccion": "NOT NULL",
+        "descripcion": "Instante registrado en UTC"
+      },
+      {
+        "atributo": "estado_agitacion",
+        "tipo": "text",
+        "restriccion": "NOT NULL CHECK (estado_agitacion IN ('activo', 'inactivo'))",
+        "descripcion": "Estado del sistema de agitación"
+      },
+      {
+        "atributo": "estado_lectura",
+        "tipo": "text",
+        "restriccion": "NOT NULL CHECK (estado_lectura IN ('normal', 'revision_requerida'))",
+        "descripcion": "Estado registrado de la lectura"
+      },
+      {
+        "atributo": "origen_dato",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Procedencia declarada por el archivo; simulado en la muestra"
+      }
+    ],
+    "mediciones_sensor": [
+      {
+        "atributo": "lectura_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES lecturas_sensores(lectura_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Cabecera del instante (parte de PK)"
+      },
+      {
+        "atributo": "sensor_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES sensores(sensor_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Sensor que produjo el valor (parte de PK)"
+      },
+      {
+        "atributo": "valor",
+        "tipo": "numeric(14,6)",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Valor en la unidad de tipos_sensor"
+      }
+    ],
+    "pruebas_calidad": [
+      {
+        "atributo": "prueba_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Identificador original de ensayo"
+      },
+      {
+        "atributo": "lote_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES lotes(lote_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Lote muestreado"
+      },
+      {
+        "atributo": "fecha_hora_muestreo",
+        "tipo": "timestamptz",
+        "restriccion": "NOT NULL",
+        "descripcion": "Instante de toma de muestra"
+      },
+      {
+        "atributo": "grasa_pct",
+        "tipo": "numeric(6,3)",
+        "restriccion": "NOT NULL CHECK (grasa_pct BETWEEN 0 AND 100)",
+        "descripcion": "Porcentaje grasa"
+      },
+      {
+        "atributo": "proteina_pct",
+        "tipo": "numeric(6,3)",
+        "restriccion": "NOT NULL CHECK (proteina_pct BETWEEN 0 AND 100)",
+        "descripcion": "Porcentaje proteína"
+      },
+      {
+        "atributo": "acidez_pct_acido_lactico",
+        "tipo": "numeric(6,3)",
+        "restriccion": "NOT NULL CHECK (acidez_pct_acido_lactico BETWEEN 0 AND 100)",
+        "descripcion": "Porcentaje acidez como ácido láctico"
+      },
+      {
+        "atributo": "recuento_microbiano_ufc_ml",
+        "tipo": "bigint",
+        "restriccion": "NOT NULL CHECK (recuento_microbiano_ufc_ml >= 0)",
+        "descripcion": "Recuento UFC/mL"
+      },
+      {
+        "atributo": "resultado_general",
+        "tipo": "text",
+        "restriccion": "NOT NULL CHECK (resultado_general IN ('apto', 'requiere_revision'))",
+        "descripcion": "Clasificación original, no umbral normativo"
+      },
+      {
+        "atributo": "origen_dato",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Procedencia declarada por el archivo; simulado en la muestra"
+      },
+      {
+        "atributo": "nota",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Nota original de alcance académico"
+      }
+    ],
+    "eventos_operativos": [
+      {
+        "atributo": "evento_id",
+        "tipo": "varchar(32)",
+        "restriccion": "PRIMARY KEY",
+        "descripcion": "Identificador original del evento"
+      },
+      {
+        "atributo": "fecha_hora",
+        "tipo": "timestamptz",
+        "restriccion": "NOT NULL",
+        "descripcion": "Instante del evento"
+      },
+      {
+        "atributo": "tanque_id",
+        "tipo": "varchar(32)",
+        "restriccion": "NOT NULL REFERENCES tanques(tanque_id) ON UPDATE RESTRICT ON DELETE RESTRICT",
+        "descripcion": "Tanque afectado"
+      },
+      {
+        "atributo": "tipo_evento",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Clase de evento reportado"
+      },
+      {
+        "atributo": "severidad",
+        "tipo": "text",
+        "restriccion": "NOT NULL CHECK (severidad IN ('advertencia', 'incidencia', 'informativo'))",
+        "descripcion": "Severidad declarada"
+      },
+      {
+        "atributo": "descripcion",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Descripción reportada del evento, no catálogo fijo"
+      },
+      {
+        "atributo": "atendido",
+        "tipo": "boolean",
+        "restriccion": "NOT NULL DEFAULT false",
+        "descripcion": "Marca de atención; valor inicial falso"
+      },
+      {
+        "atributo": "origen_dato",
+        "tipo": "text",
+        "restriccion": "NOT NULL ",
+        "descripcion": "Procedencia declarada por el archivo; simulado en la muestra"
+      }
+    ]
+  },
+  "pk_compuesta": {
+    "mediciones_sensor": [
+      "lectura_id",
+      "sensor_id"
+    ]
+  },
+  "relaciones": [
+    {
+      "padre": "centros_acopio",
+      "hijo": "productores",
+      "fk": "centro_id"
+    },
+    {
+      "padre": "centros_acopio",
+      "hijo": "tanques",
+      "fk": "centro_id"
+    },
+    {
+      "padre": "productores",
+      "hijo": "lotes",
+      "fk": "productor_id"
+    },
+    {
+      "padre": "tanques",
+      "hijo": "lotes",
+      "fk": "tanque_id"
+    },
+    {
+      "padre": "tanques",
+      "hijo": "sensores",
+      "fk": "tanque_id"
+    },
+    {
+      "padre": "tipos_sensor",
+      "hijo": "sensores",
+      "fk": "tipo_sensor"
+    },
+    {
+      "padre": "lotes",
+      "hijo": "lecturas_sensores",
+      "fk": "lote_id"
+    },
+    {
+      "padre": "lecturas_sensores",
+      "hijo": "mediciones_sensor",
+      "fk": "lectura_id"
+    },
+    {
+      "padre": "sensores",
+      "hijo": "mediciones_sensor",
+      "fk": "sensor_id"
+    },
+    {
+      "padre": "lotes",
+      "hijo": "pruebas_calidad",
+      "fk": "lote_id"
+    },
+    {
+      "padre": "tanques",
+      "hijo": "eventos_operativos",
+      "fk": "tanque_id"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+> **Antecedente histórico.** El modelo vigente para los datos suministrados es la [versión 3.0 PostgreSQL](../entregas-v3/README.md). Los diagramas y las reglas de esta versión se conservan para trazabilidad y alcance futuro.
+
 # Lácteos del Valle S.A.S. — Entregas 1 y 2
 
 **Especialización en Gestión de Bases de Datos · RAA1 / RAA2 · Versión 2.0 · Propuesta para validación**

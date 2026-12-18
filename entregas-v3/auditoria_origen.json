@@ -1,0 +1,32 @@
+{
+  "documentos_origen": {
+    "centros_acopio": 3,
+    "productores": 10,
+    "tanques": 5,
+    "lotes": 30,
+    "sensores": 35,
+    "lecturas_sensores": 1680,
+    "pruebas_calidad": 50,
+    "eventos_operativos": 100
+  },
+  "filas_destino": {
+    "centros_acopio": 3,
+    "productores": 10,
+    "tanques": 5,
+    "lotes": 30,
+    "tipos_sensor": 5,
+    "sensores": 35,
+    "lecturas_sensores": 1680,
+    "mediciones_sensor": 11760,
+    "pruebas_calidad": 50,
+    "eventos_operativos": 100
+  },
+  "lecturas_anteriores_recepcion": 1320,
+  "lotes_centro_productor_distinto_receptor": 15,
+  "lotes_volumen_mayor_capacidad_individual": 0,
+  "pruebas_antes_recepcion": 0,
+  "lecturas_tanque_distinto_lote": 0,
+  "mediciones_incoherentes_catalogo": 0,
+  "fk_huerfanas": 0,
+  "pk_duplicadas": 0
+}

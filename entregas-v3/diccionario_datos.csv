@@ -1,0 +1,59 @@
+tabla,atributo,tipo_postgresql,restricciones,descripcion
+centros_acopio,centro_id,varchar(32),PRIMARY KEY,Identificador original del centro
+centros_acopio,nombre,text,NOT NULL,Nombre del centro
+centros_acopio,municipio,text,NOT NULL,Municipio del centro
+centros_acopio,departamento,text,NOT NULL,Departamento del centro
+productores,productor_id,varchar(32),PRIMARY KEY,Identificador original del productor
+productores,nombre_ficticio,text,NOT NULL,Nombre demostrativo
+productores,centro_id,varchar(32),NOT NULL REFERENCES centros_acopio(centro_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Centro asociado al productor; no necesariamente receptor del lote
+productores,tipo_unidad,text,NOT NULL,Tipo de unidad productiva
+tanques,tanque_id,varchar(32),PRIMARY KEY,Identificador original del tanque
+tanques,centro_id,varchar(32),NOT NULL REFERENCES centros_acopio(centro_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Centro propietario del tanque
+tanques,codigo,text,NOT NULL UNIQUE,Código operativo
+tanques,capacidad_litros,"numeric(12,3)",NOT NULL CHECK (capacidad_litros > 0),Capacidad nominal en litros
+tanques,material,text,NOT NULL,Material del tanque
+tanques,estado_operativo,text,"NOT NULL CHECK (estado_operativo IN ('activo', 'mantenimiento_programado'))",Estado operativo observado
+tanques,fecha_instalacion,date,NOT NULL,Fecha de instalación
+lotes,lote_id,varchar(32),PRIMARY KEY,Identificador original de lote
+lotes,productor_id,varchar(32),NOT NULL REFERENCES productores(productor_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Productor de origen
+lotes,tanque_id,varchar(32),NOT NULL REFERENCES tanques(tanque_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Tanque asociado al lote
+lotes,fecha_recepcion,timestamptz,NOT NULL,Fecha/hora de recepción original UTC
+lotes,volumen_litros,"numeric(12,3)",NOT NULL CHECK (volumen_litros > 0),Volumen de leche en litros
+lotes,estado_lote,text,"NOT NULL CHECK (estado_lote IN ('despachado', 'en_almacenamiento', 'en_proceso'))",Estado observado de lote
+lotes,origen_dato,text,NOT NULL,Procedencia declarada por el archivo; simulado en la muestra
+tipos_sensor,tipo_sensor,text,PRIMARY KEY,Tipo de dispositivo del catálogo fuente
+tipos_sensor,variable,text,NOT NULL,Magnitud medida
+tipos_sensor,unidad,text,NOT NULL,Unidad original de la magnitud
+sensores,sensor_id,varchar(32),PRIMARY KEY,Identificador original del sensor
+sensores,tanque_id,varchar(32),NOT NULL REFERENCES tanques(tanque_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Tanque al que pertenece el sensor
+sensores,tipo_sensor,text,NOT NULL REFERENCES tipos_sensor(tipo_sensor) ON UPDATE RESTRICT ON DELETE RESTRICT,Tipo y magnitud del catálogo
+sensores,ubicacion,text,NOT NULL,Ubicación física del dispositivo
+sensores,estado,text,NOT NULL,Estado declarado del sensor
+sensores,origen_dato,text,NOT NULL,Procedencia declarada por el archivo; simulado en la muestra
+lecturas_sensores,lectura_id,varchar(32),PRIMARY KEY,ID original del documento de lecturas
+lecturas_sensores,lote_id,varchar(32),NOT NULL REFERENCES lotes(lote_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Lote asociado por origen; tanque se obtiene del lote
+lecturas_sensores,fecha_hora,timestamptz,NOT NULL,Instante registrado en UTC
+lecturas_sensores,estado_agitacion,text,"NOT NULL CHECK (estado_agitacion IN ('activo', 'inactivo'))",Estado del sistema de agitación
+lecturas_sensores,estado_lectura,text,"NOT NULL CHECK (estado_lectura IN ('normal', 'revision_requerida'))",Estado registrado de la lectura
+lecturas_sensores,origen_dato,text,NOT NULL,Procedencia declarada por el archivo; simulado en la muestra
+mediciones_sensor,lectura_id,varchar(32),"NOT NULL REFERENCES lecturas_sensores(lectura_id) ON UPDATE RESTRICT ON DELETE RESTRICT | PK compuesta (lectura_id,sensor_id)",Cabecera del instante (parte de PK)
+mediciones_sensor,sensor_id,varchar(32),"NOT NULL REFERENCES sensores(sensor_id) ON UPDATE RESTRICT ON DELETE RESTRICT | PK compuesta (lectura_id,sensor_id)",Sensor que produjo el valor (parte de PK)
+mediciones_sensor,valor,"numeric(14,6)","NOT NULL | PK compuesta (lectura_id,sensor_id)",Valor en la unidad de tipos_sensor
+pruebas_calidad,prueba_id,varchar(32),PRIMARY KEY,Identificador original de ensayo
+pruebas_calidad,lote_id,varchar(32),NOT NULL REFERENCES lotes(lote_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Lote muestreado
+pruebas_calidad,fecha_hora_muestreo,timestamptz,NOT NULL,Instante de toma de muestra
+pruebas_calidad,grasa_pct,"numeric(6,3)",NOT NULL CHECK (grasa_pct BETWEEN 0 AND 100),Porcentaje grasa
+pruebas_calidad,proteina_pct,"numeric(6,3)",NOT NULL CHECK (proteina_pct BETWEEN 0 AND 100),Porcentaje proteína
+pruebas_calidad,acidez_pct_acido_lactico,"numeric(6,3)",NOT NULL CHECK (acidez_pct_acido_lactico BETWEEN 0 AND 100),Porcentaje acidez como ácido láctico
+pruebas_calidad,recuento_microbiano_ufc_ml,bigint,NOT NULL CHECK (recuento_microbiano_ufc_ml >= 0),Recuento UFC/mL
+pruebas_calidad,resultado_general,text,"NOT NULL CHECK (resultado_general IN ('apto', 'requiere_revision'))","Clasificación original, no umbral normativo"
+pruebas_calidad,origen_dato,text,NOT NULL,Procedencia declarada por el archivo; simulado en la muestra
+pruebas_calidad,nota,text,NOT NULL,Nota original de alcance académico
+eventos_operativos,evento_id,varchar(32),PRIMARY KEY,Identificador original del evento
+eventos_operativos,fecha_hora,timestamptz,NOT NULL,Instante del evento
+eventos_operativos,tanque_id,varchar(32),NOT NULL REFERENCES tanques(tanque_id) ON UPDATE RESTRICT ON DELETE RESTRICT,Tanque afectado
+eventos_operativos,tipo_evento,text,NOT NULL,Clase de evento reportado
+eventos_operativos,severidad,text,"NOT NULL CHECK (severidad IN ('advertencia', 'incidencia', 'informativo'))",Severidad declarada
+eventos_operativos,descripcion,text,NOT NULL,"Descripción reportada del evento, no catálogo fijo"
+eventos_operativos,atendido,boolean,NOT NULL DEFAULT false,Marca de atención; valor inicial falso
+eventos_operativos,origen_dato,text,NOT NULL,Procedencia declarada por el archivo; simulado en la muestra
